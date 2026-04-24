@@ -1,0 +1,19 @@
+[tools]
+buf = "latest"
+go = "1.26.2"
+protoc-gen-go = "1.36.11"
+protoc-gen-go-grpc = "1.6.1"
+
+[tasks.tidy]
+run = [
+    "buf lint",
+    "buf format -w"
+]
+
+[tasks.gen]
+run = [
+    "buf generate",
+    "go -C go mod tidy"
+]
+
+depends = ["tidy"]
